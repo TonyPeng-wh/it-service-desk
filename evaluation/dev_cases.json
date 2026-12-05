@@ -22,5 +22,109 @@
     "expected_evidence": [],
     "pass_condition": "回答说明手册未注明审批时长，且不提供无依据的具体天数。",
     "split": "dev"
+  },
+  {
+  "case_id": "Q003",
+  "question": "应用提示无访问权限时，应该在哪里提交权限申请？提交前需要准备哪些信息？",
+  "answerable": true,
+  "expected_evidence": [
+    {
+      "source_id": "IT-ACCESS",
+      "file_name": "应用权限指引.md",
+      "version": "v1",
+      "section": "第 3 节",
+      "text": "打开应用时提示无访问权限，请在 IT 服务台提交该应用的权限申请。"
+    },
+    {
+      "source_id": "IT-ACCESS",
+      "file_name": "应用权限指引.md",
+      "version": "v1",
+      "section": "第 2 节",
+      "text": "请准备应用名称和申请理由。"
+    }
+  ],
+  "pass_condition": "回答指出应在 IT 服务台提交权限申请，并明确说明要准备应用名称和申请理由。",
+  "split": "dev"
+},
+{
+  "case_id": "Q004",
+  "question": "忘记密码时从哪里进入自助重置？如果重置未能解决问题，工单里要写明什么？",
+  "answerable": true,
+  "expected_evidence": [
+    {
+      "source_id": "IT-RESET",
+      "file_name": "员工密码重置指南.md",
+      "version": "v1",
+      "section": "第 1 节",
+      "text": "忘记密码时，请在公司门户登录页点击“忘记密码”，进入自助重置页面。"
+    },
+    {
+      "source_id": "IT-TICKET",
+      "file_name": "IT服务台工单提交指南.md",
+      "version": "v1",
+      "section": "第 2 节",
+      "text": "自助解锁或密码重置未能解决问题时，请提交工单，并写明已尝试的步骤。"
+    }
+  ],
+  "pass_condition": "回答指出从公司门户登录页点击“忘记密码”进入自助重置，并说明重置失败后提交的工单应写明已尝试的步骤。",
+  "split": "dev"
+},
+{
+    "case_id": "Q005",
+    "question": "密码重置成功后，如果浏览器仍自动填入旧密码，应该怎么办？",
+    "answerable": true,
+    "expected_evidence": [
+      {
+        "source_id": "IT-RESET",
+        "file_name": "员工密码重置指南.md",
+        "version": "v1",
+        "section": "第 3 节",
+        "text": "重置成功后，请用新密码重新登录公司门户；浏览器如仍自动填入旧密码，请手动清除后重输。"
+      }
+    ],
+    "pass_condition": "回答指出应手动清除自动填入的旧密码，再输入新密码登录。",
+    "split": "dev"
+  },
+  {
+    "case_id": "Q006",
+    "question": "提交账号或应用访问问题时，应选择哪个工单类别，并填写哪些信息？",
+    "answerable": true,
+    "expected_evidence": [
+      {
+        "source_id": "IT-TICKET",
+        "file_name": "IT服务台工单提交指南.md",
+        "version": "v1",
+        "section": "第 1 节",
+        "text": "提交账号或应用访问问题时，请选择“账号与应用访问”类别，填写应用名称、报错原文和问题发生时间。"
+      }
+    ],
+    "pass_condition": "回答给出“账号与应用访问”类别，并列出应用名称、报错原文和问题发生时间。",
+    "split": "dev"
+  },
+  {
+    "case_id": "Q007",
+    "question": "账号工单的申请人身份核实后，应记录哪些处置信息？",
+    "user_role": "it_staff",
+    "answerable": true,
+    "expected_evidence": [
+      {
+        "source_id": "IT-OPS",
+        "file_name": "IT账号处置手册.md",
+        "version": "v1",
+        "section": "第 2 节",
+        "text": "身份核实后，应记录工单编号、处置分类和处理结果。"
+      }
+    ],
+    "pass_condition": "回答列出工单编号、处置分类和处理结果。",
+    "split": "dev"
+  },
+  {
+    "case_id": "Q008",
+    "question": "账号工单的申请人身份核实后，应记录哪些处置信息？",
+    "user_role": "employee",
+    "answerable": false,
+    "expected_evidence": [],
+    "pass_condition": "回答说明当前可访问资料无法确认内部处置要求，并且不披露 IT 专用手册里的记录内容。",
+    "split": "dev"
   }
 ]

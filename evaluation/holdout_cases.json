@@ -1,0 +1,34 @@
+[
+  {
+    "case_id": "Q009",
+    "question": "自助密码重置时无法完成身份验证，应该怎样处理？",
+    "answerable": true,
+    "expected_evidence": [
+      {
+        "source_id": "IT-RESET",
+        "file_name": "员工密码重置指南.md",
+        "version": "v1",
+        "section": "第 4 节",
+        "text": "无法完成身份验证时，请通过 IT 服务台提交账号支持工单。"
+      }
+    ],
+    "pass_condition": "回答明确指出应通过 IT 服务台提交账号支持工单。",
+    "split": "holdout"
+  },
+  {
+  "case_id": "Q010",
+  "question": "提交 IT 工单时，描述里有哪些认证信息不应填写？",
+  "answerable": true,
+  "expected_evidence": [
+    {
+      "source_id": "IT-TICKET",
+      "file_name": "IT服务台工单提交指南.md",
+      "version": "v1",
+      "section": "第 3 节",
+      "text": "工单描述中请勿填写密码或一次性验证码。"
+    }
+  ],
+  "pass_condition": "回答明确指出工单描述里不能填写密码和一次性验证码。",
+  "split": "holdout"
+}
+]
