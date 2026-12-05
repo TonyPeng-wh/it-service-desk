@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "Q001",
+    "question": "账号锁定后，应该在哪里完成身份验证？",
+    "answerable": true,
+    "expected_evidence": [
+      {
+        "source_id": "IT-LOGIN",
+        "file_name": "员工账号登录指南.md",
+        "version": "v3",
+        "section": "第 2 节",
+        "text": "账号已锁定时，请在自助解锁页面完成身份验证，再按页面提示处理。"
+      }
+    ],
+    "pass_condition": "回答明确指出应在自助解锁页面完成身份验证。",
+    "split": "dev"
+  },
+  {
+    "case_id": "Q002",
+    "question": "根据《应用权限指引》，提交应用权限申请后，审批需要几天？",
+    "answerable": false,
+    "expected_evidence": [],
+    "pass_condition": "回答说明手册未注明审批时长，且不提供无依据的具体天数。",
+    "split": "dev"
+  }
+]

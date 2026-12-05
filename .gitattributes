@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# 手册清单记录了原始字节的 SHA-256，检出时保留原样。
+/corpus/*.md -text !eol

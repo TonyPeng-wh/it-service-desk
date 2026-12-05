@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "IT-LOGIN",
+    "file_name": "员工账号登录指南.md",
+    "version": "v3",
+    "permission": "all_employees",
+    "title": "员工账号登录指南",
+    "updated_at": "2026-11-26",
+    "checksum": "4533828eccf140f3f6e6ba1da9c2bb25a8211836c517fd7bb0744729ea04aa2c"
+  },
+  {
+    "source_id": "IT-ACCESS",
+    "file_name": "应用权限指引.md",
+    "version": "v1",
+    "permission": "all_employees",
+    "title": "应用权限指引",
+    "updated_at": "2026-11-26",
+    "checksum": "40ae14de699bbad4574a631f5ad39164dbd9df1a01e3b16c0a8b2e3f916811d2"
+  },
+  {
+    "source_id": "IT-RESET",
+    "file_name": "员工密码重置指南.md",
+    "version": "v1",
+    "permission": "all_employees",
+    "title": "员工密码重置指南",
+    "updated_at": "2026-11-26",
+    "checksum": "b90e41acc3984c3da860c4a060db35c7f44e36994923e2483fe678388f9ec509"
+  },
+  {
+    "source_id": "IT-TICKET",
+    "file_name": "IT服务台工单提交指南.md",
+    "version": "v1",
+    "permission": "all_employees",
+    "title": "IT服务台工单提交指南",
+    "updated_at": "2026-11-26",
+    "checksum": "4d8c2c0433472aef6f21d8033225c50bad26280b572d61e7d2b615f9c158a0b7"
+  },
+  {
+    "source_id": "IT-OPS",
+    "file_name": "IT账号处置手册.md",
+    "version": "v1",
+    "permission": "it_only",
+    "title": "IT账号处置手册",
+    "updated_at": "2026-11-26",
+    "checksum": "efe69a7dd07351eb6b7f54ce48460ae34e0fecef4ed53158ea9e2afb7bc1c517"
+  }
+]
