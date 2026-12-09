@@ -66,9 +66,21 @@ if not matches:
 
     matches.sort(key=lambda match: match["score"], reverse=True)
 
-if not matches:
-    print("员工可见手册中没有检索到相关原文。")
 
-for match in matches:
-    print(match["text"])
-    print(f"来源：{match['file_name']} {match['version']} · {match['section']}")
+top_k = 2
+selected = matches[:top_k]
+
+blocks = []
+for number, match in enumerate(selected, start=1):
+    source = f"{match['file_name']} {match['version']} · {match['section']}"
+    block = f"[{number}] {source}\n{match['text']}"
+    blocks.append(block)
+
+context = "\n\n".join(blocks)
+
+if context:
+    print("问题：", question)
+    print("检索到的原文：")
+    print(context)
+else:
+    print("员工可见手册中没有检索到相关原文。")
