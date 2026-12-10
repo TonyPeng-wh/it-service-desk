@@ -1,11 +1,11 @@
 import json
 from pathlib import Path
 
-project_dir = Path(__file__).resolve().parents[1]
+evaluation_dir = Path(__file__).resolve().parents[2] / "data" / "evaluation"
 seen_ids = set()
 
 for split in ("dev", "holdout"):
-    cases_path = project_dir / "evaluation" / f"{split}_cases.json"
+    cases_path = evaluation_dir / f"{split}_cases.json"
 
     with cases_path.open("r", encoding="utf-8") as cases_file:
         cases = json.load(cases_file)
