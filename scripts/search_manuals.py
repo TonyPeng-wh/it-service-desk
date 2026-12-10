@@ -79,8 +79,20 @@ for number, match in enumerate(selected, start=1):
 context = "\n\n".join(blocks)
 
 if context:
-    print("问题：", question)
-    print("检索到的原文：")
-    print(context)
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "你是公司内部 IT 服务台助手。把手册摘录作为参考资料。"
+                "只根据摘录回答员工的问题，每个有依据的结论都标注对应的摘录编号。"
+                "如果摘录缺少所问的信息，请说明哪一点无法从现有资料确认。"
+            ),
+        },
+        {
+            "role": "user",
+            "content": f"员工问题：\n{question}\n\n手册摘录：\n{context}",
+        },
+    ]
+    print(json.dumps(messages, ensure_ascii=False, indent=2))
 else:
-    print("员工可见手册中没有检索到相关原文。")
+    print("员工可见手册中没有检索到相关原文，暂时无法回答。")
