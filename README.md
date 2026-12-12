@@ -1,6 +1,6 @@
 # 内部 IT 服务台 RAG 练习
 
-一个用 Python 实现的 RAG 学习项目。当前入口从员工可见的模拟手册中检索证据，并打印准备好的模型消息。
+一个用 Python 实现的 RAG 学习项目。当前问答入口从员工可见的模拟手册中检索证据，向 DeepSeek 发出请求并打印返回的回答。
 
 ## 本地运行
 
@@ -10,7 +10,7 @@
 python -m app.main
 ```
 
-Windows PowerShell 中可使用 `.\.venv\Scripts\python.exe -m app.main`。输入「账号锁定后，应该在哪里完成身份验证？」可查看问题、规则和带编号的手册摘录。输入「考勤补签」可试验零命中。也可运行 `python tools/search_manuals.py` 启动同一个入口。
+Windows PowerShell 中可使用 `.\.venv\Scripts\python.exe -m app.main`。输入「账号锁定后，应该在哪里完成身份验证？」可查看模型根据手册摘录给出的回答。输入「考勤补签」可试验零命中。也可运行 `python tools/search_manuals.py` 启动同一个入口。
 
 ## 程序与资料
 
@@ -52,10 +52,14 @@ Windows PowerShell 中可使用 `.\.venv\Scripts\python.exe -m app.main`。输�
 
 1. `app/main.py` 调用 `app/knowledge_base/manual_store.py`。它读取 `data/manifest/document_manifest.json`，先按权限从五份文档记录中选出四本员工可见手册，再从 `data/corpus/` 读取正文并提取带出处的片段。
 2. `app/main.py` 把员工问题和片段交给 `app/knowledge_base/retrieval.py`，最多选出两条摘录。零命中时，入口输出本地提示。
-3. `app/llm/prompts.py` 给摘录编号，把规则、问题和摘录组织成 `messages`，再由入口打印。W11-03 第 06 步从 `app/llm/model_client.py` 接起，使用客户端发送消息并取回回答。
+3. `app/llm/prompts.py` 给摘录编号，把规则、问题和摘录组织成 `messages`，交给 `app/llm/model_client.py` 发送，再由入口打印模型返回的回答。
 4. 查验资料时，可单独运行 `tools/corpus/read_manifest.py`，读取手册清单和对应 Markdown。评测脚本从 `data/evaluation/` 读取题集。
 
-本地问答入口使用 Python 标准库。学习模型客户端时，使用 `python -m pip install -r requirements.txt` 安装依赖，通过进程环境变量 `DEEPSEEK_API_KEY` 提供凭据。
+## 配置模型服务
+
+在项目根目录运行 `python -m pip install -r requirements.txt` 安装依赖。配置 `DEEPSEEK_API_KEY` 时，可将 `.env.example` 复制为 `.env` 并填入自己的密钥，也可通过终端环境变量提供。程序优先读取终端环境变量，其次读取项目根目录的 `.env`。
+
+`.env.example` 是可提交的配置模板。真实密钥保存在本地 `.env` 或终端环境中，仓库的 `.gitignore` 会排除 `.env`。
 
 ## 检查题集
 
