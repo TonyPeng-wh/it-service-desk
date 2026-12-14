@@ -7,7 +7,7 @@ def retrieve(question, passages, top_k=2):
 
     # 第二次查找：整句没有命中，就从问题里挑出业务词
     if not matches:
-        vocabulary = ["锁定", "身份验证", "忘记密码", "旧密码", "权限申请", "工单"]
+        vocabulary = ["锁定", "身份验证", "忘记密码", "旧密码", "权限申请", "工单" ,"准备"]
         terms = []
 
         for word in vocabulary:
