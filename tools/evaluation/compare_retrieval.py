@@ -1,6 +1,7 @@
 from app.knowledge_base.manual_store import load_employee_passages
 from app.knowledge_base.retrieval import retrieve
 from tools.evaluation.read_eval import load_dev_cases
+from app.evaluation.retrieval_metrics import build_evidence_keys
 
 
 def main():
@@ -23,6 +24,24 @@ def main():
 
         # 执行检索
         selected = retrieve(question, passages)
+
+        # 将标准证据转换为集合
+        expected_keys = build_evidence_keys(expected_evidence)
+
+        # 将实际检索结果转换为集合
+        retrieved_keys = build_evidence_keys(selected)
+
+        # 计算两个集合的交集
+        matched_keys = expected_keys & retrieved_keys
+
+        # 计算正确命中数量
+        hit_count = len(matched_keys)
+
+        # 打印评测结果
+        print("\n========== 证据匹配结果 ==========")
+        print("标准证据数量：", len(expected_keys))
+        print("实际检索数量：", len(retrieved_keys))
+        print("正确命中数量：", hit_count)
 
         # 打印测试问题
         print("题目编号：", case["case_id"])
